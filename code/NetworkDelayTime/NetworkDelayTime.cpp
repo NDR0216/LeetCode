@@ -15,7 +15,7 @@ public:
             graph[u_i].push_back({v_i, w_i});
         }
 
-        int* dist = new int[n](); // shortest path to every node
+        int* dist = new int[n]; // shortest path to every node
         fill(dist, dist + n, INT_MAX);
 
         // {dist[node], node}
