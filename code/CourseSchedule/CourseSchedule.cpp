@@ -1,25 +1,24 @@
 class Solution {
 public:
-    bool DFS(int v, vector<bool>* visited, vector<bool>* curr_visited,
-             vector<int>* graph) {
-        (*visited)[v] = true;
-        (*curr_visited)[v] = true;
+    bool DFS(int v, bool* visited, bool* curr_visited, vector<int>* graph) {
+        visited[v] = true;
+        curr_visited[v] = true;
 
         for (int i = 0; i < graph[v].size(); i++) {
             int u = graph[v][i];
 
-            if ((*curr_visited)[u]) {
+            if (curr_visited[u]) {
                 return false;
             }
 
-            if (!(*visited)[u]) {
+            if (!visited[u]) {
                 if (!DFS(u, visited, curr_visited, graph)) {
                     return false;
                 }
             }
         }
 
-        (*curr_visited)[v] = false;
+        curr_visited[v] = false;
 
         return true;
     }
@@ -34,12 +33,12 @@ public:
             graph[a_i].push_back(b_i);
         }
 
-        vector<bool> visited(numCourses);
-        vector<bool> curr_visited(numCourses);
+        bool* visited = new bool[numCourses]();
+        bool* curr_visited = new bool[numCourses]();
 
         for (int i = 0; i < numCourses; i++) {
             if (!visited[i]) {
-                if (!DFS(i, &visited, &curr_visited, graph)) {
+                if (!DFS(i, visited, curr_visited, graph)) {
                     return false;
                 }
             }
