@@ -1,25 +1,25 @@
 class Solution {
 public:
-    bool topo_DFS(int v, vector<bool>* visited, vector<bool>* curr_visited,
-                  vector<int>* order, vector<int>* graph) {
-        (*visited)[v] = true;
-        (*curr_visited)[v] = true;
+    bool topo_DFS(int v, bool* visited, bool* curr_visited, vector<int>* order,
+                  vector<int>* graph) {
+        visited[v] = true;
+        curr_visited[v] = true;
 
         for (int i = 0; i < graph[v].size(); i++) {
             int u = graph[v][i];
 
-            if ((*curr_visited)[u]) {
+            if (curr_visited[u]) {
                 return false;
             }
 
-            if (!(*visited)[u]) {
+            if (!visited[u]) {
                 if (!topo_DFS(u, visited, curr_visited, order, graph)) {
                     return false;
                 }
             }
         }
 
-        (*curr_visited)[v] = false;
+        curr_visited[v] = false;
 
         order->push_back(v);
 
@@ -27,13 +27,13 @@ public:
     }
 
     vector<int> topo(int n, vector<int>* graph) {
-        vector<bool> visited(n);
-        vector<bool> curr_visited(n);
+        bool* visited = new bool[n]();
+        bool* curr_visited = new bool[n]();
         vector<int> order;
 
         for (int i = 0; i < n; i++) {
             if (!visited[i]) {
-                if (!topo_DFS(i, &visited, &curr_visited, &order, graph)) {
+                if (!topo_DFS(i, visited, curr_visited, &order, graph)) {
                     return {};
                 }
             }
